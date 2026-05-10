@@ -1,0 +1,302 @@
+// product-form.component.scss
+// Uses PrimeNG design tokens + custom layout
+
+.product-form-page {
+  padding: 1.5rem;
+  background: var(--p-surface-ground);
+  min-height: 100vh;
+}
+
+// ── Breadcrumb ────────────────────────────────────────────────────
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--p-text-muted-color);
+  margin-bottom: 1.25rem;
+
+  .separator { color: var(--p-surface-border); }
+  .font-medium { font-weight: 500; color: var(--p-text-color); }
+
+  i { font-size: 0.875rem; margin-right: 4px; }
+}
+
+// ── Two-column layout ─────────────────────────────────────────────
+.form-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.25rem;
+  align-items: start;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── Left column ───────────────────────────────────────────────────
+.left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  // Merge consecutive cards visually
+  :deep(.form-card) {
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid var(--p-surface-border);
+    border-bottom: none;
+
+    &:first-of-type { border-radius: var(--p-border-radius-lg) var(--p-border-radius-lg) 0 0; }
+    &:last-of-type  {
+      border-radius: 0 0 var(--p-border-radius-lg) var(--p-border-radius-lg);
+      border-bottom: 1px solid var(--p-surface-border);
+    }
+  }
+}
+
+.card-section-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--p-text-color);
+}
+
+.card-section-sub {
+  font-size: 0.8rem;
+  color: var(--p-text-muted-color);
+  margin-top: 2px;
+}
+
+// ── Code row ──────────────────────────────────────────────────────
+.code-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+
+  .code-input {
+    flex: 1;
+    background: var(--p-surface-ground) !important;
+    color: var(--p-text-muted-color) !important;
+    cursor: default;
+  }
+}
+
+// ── Gender ────────────────────────────────────────────────────────
+.gender-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.gender-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+// ── Price input ───────────────────────────────────────────────────
+:deep(.price-input) {
+  max-width: 220px;
+
+  .p-inputnumber-input {
+    width: 100%;
+  }
+}
+
+// ── Size chips ────────────────────────────────────────────────────
+.size-grid {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.size-chip {
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--p-surface-border);
+  border-radius: var(--p-border-radius);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--p-surface-card);
+  color: var(--p-text-color);
+  transition: all 0.15s ease;
+  font-family: inherit;
+
+  &:hover {
+    border-color: var(--p-primary-color);
+    color: var(--p-primary-color);
+  }
+
+  &.active {
+    background: var(--p-primary-50);
+    border-color: var(--p-primary-color);
+    color: var(--p-primary-color);
+  }
+}
+
+// ── Color swatches ────────────────────────────────────────────────
+.color-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &.active {
+    box-shadow: 0 0 0 2px var(--p-surface-card), 0 0 0 4px var(--p-primary-color);
+    transform: scale(1.1);
+  }
+}
+
+// ── Form footer ───────────────────────────────────────────────────
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0 0;
+  margin-top: 0.5rem;
+}
+
+// ── Right column (preview) ────────────────────────────────────────
+.right-col {
+  position: sticky;
+  top: 1.5rem;
+
+  :deep(.preview-card) {
+    border-radius: var(--p-border-radius-lg);
+
+    .p-card-title {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--p-text-muted-color);
+    }
+  }
+}
+
+// Cover drop zone
+.cover-drop {
+  border: 1.5px dashed var(--p-surface-border);
+  border-radius: var(--p-border-radius);
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  background: var(--p-surface-ground);
+  transition: background 0.15s;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+
+  &:hover { background: var(--p-surface-hover); }
+}
+
+.cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--p-border-radius);
+}
+
+.cover-icon {
+  font-size: 1.5rem;
+  color: var(--p-text-muted-color);
+}
+
+.drop-text {
+  font-size: 0.8rem;
+  color: var(--p-text-muted-color);
+}
+
+.upload-link {
+  font-size: 0.8rem;
+  color: var(--p-primary-color);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+// Thumbnail row
+.thumb-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.thumb-box {
+  border: 1.5px dashed var(--p-surface-border);
+  border-radius: var(--p-border-radius);
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  background: var(--p-surface-ground);
+  transition: background 0.15s;
+  position: relative;
+  overflow: hidden;
+
+  &:hover { background: var(--p-surface-hover); }
+}
+
+.thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--p-border-radius);
+}
+
+.thumb-icon {
+  font-size: 1rem;
+  color: var(--p-text-muted-color);
+}
+
+// Live preview meta
+.preview-meta {
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--p-surface-border);
+}
+
+.preview-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--p-text-color);
+  margin-bottom: 4px;
+}
+
+.preview-price {
+  font-size: 0.875rem;
+  color: var(--p-text-muted-color);
+}
+
+// Utility
+.field { display: flex; flex-direction: column; }
+.w-full { width: 100%; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.text-sm { font-size: 0.8rem; }

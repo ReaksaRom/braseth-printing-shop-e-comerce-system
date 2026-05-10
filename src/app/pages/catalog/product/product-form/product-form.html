@@ -1,0 +1,274 @@
+<div class="card product-form-page">
+
+  <!-- Breadcrumb -->
+  <!-- <div class="breadcrumb">
+    <span class="text-secondary"><i class="pi pi-th-large"></i> E-Commerce</span>
+    <span class="separator">/</span>
+    <span class="text-primary font-medium">New Product</span>
+  </div> -->
+
+  <div class="form-layout">
+
+    <!-- ── LEFT COLUMN ────────────────────────────────────────────── -->
+    <div class="left-col">
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <!-- Product Name -->
+        <p-card styleClass="form-card">
+          <div class="card-section-label">Product name</div>
+          <div class="card-section-sub">Code will be generated automatically</div>
+
+          <div class="field mt-3">
+            <input
+              pInputText
+              formControlName="name"
+              placeholder="Enter product name"
+              [class.ng-invalid]="isInvalid('name')"
+              [class.ng-dirty]="isInvalid('name')"
+              class="w-full"
+            />
+            @if (isInvalid('name')) {
+              <p-message severity="error" text="Product name is required." styleClass="mt-1 text-sm" />
+            }
+          </div>
+
+          <div class="field code-row mt-2">
+            <input
+              pInputText
+              formControlName="code"
+              readonly
+              class="code-input"
+            />
+            <p-button
+              icon="pi pi-refresh"
+              severity="secondary"
+              [outlined]="true"
+              pTooltip="Regenerate code"
+              type="button"
+              (onClick)="refreshCode()"
+            />
+          </div>
+        </p-card>
+
+        <p-divider styleClass="my-0" />
+
+        <!-- Category & Brand -->
+        <p-card styleClass="form-card">
+          <div class="card-section-label">Category &amp; Brand</div>
+          <div class="card-section-sub">It will help customers find the product</div>
+
+          <div class="field mt-3">
+            <p-select
+              formControlName="categoryId"
+              [options]="categories"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Select category"
+              styleClass="w-full"
+            />
+          </div>
+
+          <div class="field mt-2">
+            <input
+              pInputText
+              formControlName="brand"
+              placeholder="Enter brand name"
+              class="w-full"
+            />
+          </div>
+        </p-card>
+
+        <p-divider styleClass="my-0" />
+
+        <!-- Gender -->
+        <p-card styleClass="form-card">
+          <div class="card-section-label">Gender</div>
+          <div class="gender-row mt-3">
+            @for (opt of genderOptions; track opt.value) {
+              <label class="gender-opt">
+                <p-radioButton
+                  [value]="opt.value"
+                  formControlName="gender"
+                  [inputId]="'gender_' + opt.value"
+                />
+                <span>{{ opt.label }}</span>
+              </label>
+            }
+          </div>
+        </p-card>
+
+        <p-divider styleClass="my-0" />
+
+        <!-- Price -->
+        <p-card styleClass="form-card">
+          <div class="card-section-label">Price</div>
+          <div class="field mt-3">
+            <p-inputNumber
+              formControlName="price"
+              mode="currency"
+              currency="USD"
+              locale="en-US"
+              placeholder="Enter price"
+              styleClass="price-input"
+              [class.ng-invalid]="isInvalid('price')"
+            />
+            @if (isInvalid('price')) {
+              @if (form.get('price')?.hasError('required')) {
+                <p-message severity="error" text="Price is required." styleClass="mt-1 text-sm" />
+              }
+              @if (form.get('price')?.hasError('min')) {
+                <p-message severity="error" text="Price must be greater than 0." styleClass="mt-1 text-sm" />
+              }
+            }
+          </div>
+        </p-card>
+
+        <p-divider styleClass="my-0" />
+
+        <!-- Sizes -->
+        <p-card styleClass="form-card">
+          <div class="card-section-label">Size</div>
+          <div class="card-section-sub">Pick available sizes</div>
+          <div class="size-grid mt-3">
+            @for (size of allSizes; track size) {
+              <button
+                type="button"
+                class="size-chip"
+                [class.active]="isSizeActive(size)"
+                (click)="toggleSize(size)"
+              >{{ size }}</button>
+            }
+          </div>
+        </p-card>
+
+        <p-divider styleClass="my-0" />
+
+        <!-- Color Variants -->
+        <p-card styleClass="form-card">
+          <div class="card-section-label">Color Variants</div>
+          <div class="card-section-sub">Select available colors</div>
+          <div class="color-row mt-3">
+            @for (c of allColors; track c.hex) {
+              <button
+                type="button"
+                class="swatch"
+                [class.active]="isColorActive(c.hex)"
+                [style.background]="c.hex"
+                [pTooltip]="c.name"
+                (click)="toggleColor(c.hex)"
+                [attr.aria-label]="c.name"
+              ></button>
+            }
+          </div>
+        </p-card>
+
+        <p-divider styleClass="my-0" />
+
+        <!-- Cargo -->
+        <p-card styleClass="form-card">
+          <div class="card-section-label">Cargo Company</div>
+          <div class="field mt-3">
+            <p-select
+              formControlName="cargoCompany"
+              [options]="cargoCompanies"
+              optionLabel="label"
+              optionValue="value"
+              placeholder="Select cargo companies"
+              styleClass="w-full"
+            />
+          </div>
+        </p-card>
+
+        <!-- Footer actions -->
+        <div class="form-footer">
+          <p-button
+            label="Back"
+            icon="pi pi-arrow-left"
+            severity="secondary"
+            [outlined]="true"
+            type="button"
+            (onClick)="goBack()"
+          />
+          <p-button
+            label="Add Product"
+            icon="pi pi-check"
+            type="submit"
+            [disabled]="form.invalid && submitted"
+          />
+        </div>
+
+      </form>
+    </div>
+
+    <!-- ── RIGHT COLUMN – Preview ──────────────────────────────────── -->
+    <div class="right-col">
+      <p-card header="Product Preview" styleClass="preview-card">
+
+        <!-- Cover image -->
+        <div
+          class="cover-drop"
+          (click)="coverInput.click()"
+          role="button"
+          tabindex="0"
+          aria-label="Upload cover image"
+        >
+          @if (coverPreview) {
+            <img [src]="coverPreview" class="cover-img" alt="Cover preview" />
+          } @else {
+            <i class="pi pi-cloud-upload cover-icon"></i>
+            <span class="drop-text">Drop or select a cover image</span>
+            <span class="upload-link">Upload</span>
+          }
+        </div>
+        <input
+          #coverInput
+          type="file"
+          accept="image/*"
+          hidden
+          (change)="onCoverSelect($event)"
+        />
+
+        <!-- Thumbnails -->
+        <div class="thumb-row">
+       @for (idx of [0, 1, 2]; track idx) {
+            <div
+                class="thumb-box"
+                (click)="onClickThumb(idx)"
+                role="button"
+                tabindex="0"
+            >
+                @if (thumbPreviews[idx]) {
+                <img [src]="thumbPreviews[idx]!" class="thumb-img" />
+                } @else {
+                <i class="pi pi-cloud-upload thumb-icon"></i>
+                <span>Upload</span>
+                }
+
+                <input
+                type="file"
+                #thumbInput
+                hidden
+                (change)="onThumbSelect($event, idx)"
+                />
+            </div>
+            }
+        </div>
+
+        <!-- Live preview meta -->
+        @if (form.get('name')?.value || form.get('price')?.value) {
+          <div class="preview-meta">
+            <div class="preview-name">{{ form.get('name')?.value || '—' }}</div>
+            @if (form.get('price')?.value) {
+              <div class="preview-price">
+                {{ form.get('price')?.value | currency:'USD':'symbol':'1.2-2' }}
+              </div>
+            }
+          </div>
+        }
+
+      </p-card>
+    </div>
+
+  </div>
+</div>
